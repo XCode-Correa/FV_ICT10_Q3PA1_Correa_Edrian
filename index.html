@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="icon" type="image/png" href="EXAC.png">
+
+    <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css" />
+    <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
+
+    <title>PA1 - School Canteen Calculator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #121214;
+            color: #e4e4e7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 20px 60px 20px;
+            position: relative;
+        }
+
+        .container {
+            background: #18181b;
+            border: 1px solid #27272a;
+            border-radius: 12px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .logo-wrapper {
+            margin-bottom: 20px;
+        }
+
+        .logo-img {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            border-radius: 12px;
+            border: 1px solid #3f3f46;
+            padding: 4px;
+            background: #202024;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            letter-spacing: 1.5px;
+            color: #ffffff;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        p {
+            font-size: 0.85rem;
+            color: #a1a1aa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .canteen_input {
+            width: 100%;
+            padding: 12px 16px;
+            background-color: #202024;
+            border: 1px solid #3f3f46;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .canteen_input:focus {
+            border-color: #06b6d4;
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15);
+        }
+
+        .canteen_input::placeholder {
+            color: #71717a;
+        }
+
+        .button-contain button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+            border: none;
+            border-radius: 8px;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+            box-shadow: 0 4px 12px rgba(8, 145, 178, 0.3);
+        }
+
+        .button-contain button:hover {
+            opacity: 0.9;
+        }
+
+        .button-contain button:active {
+            transform: scale(0.98);
+        }
+
+        #announce_result {
+            margin-top: 25px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            word-break: break-word;
+            padding: 14px 16px;
+            background-color: #202024;
+            border: 1px solid #3f3f46;
+            border-radius: 8px;
+            border-left: 4px solid #71717a;
+            color: #71717a;
+            text-align: left;
+            min-height: 52px;
+            transition: all 0.3s ease;
+        }
+
+        #announce_result:not(:empty) {
+            border-left-color: #06b6d4;
+            color: #f4f4f5;
+            animation: fadeIn 0.3s ease;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #18181b;
+            border-top: 1px solid #27272a;
+            padding: 12px 20px;
+            font-size: 0.8rem;
+            color: #a1a1aa;
+            letter-spacing: 0.5px;
+            text-align: center;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.4);
+            z-index: 100;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-wrapper">
+            <img src="EXAC.png" alt="EXAC Logo" class="logo-img">
+        </div>
+
+        <h1>SCHOOL CANTEEN</h1>
+        <p>Order Total Calculator</p>
+
+        <div>
+            <form onsubmit="return false;">
+                <div class="form-group">
+                    <input type="text" id="item_price" class="canteen_input" placeholder="Price of one item" required>
+                    <input type="text" id="item_qty" class="canteen_input" placeholder="Quantity" required>
+                </div>
+                
+                <div class="button-contain">
+                    <button type="button" py-click="calculate_total">CALCULATE TOTAL</button>
+                </div>
+            </form>
+            <div id="announce_result"></div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 ICT 3rd Quarter | Edrian Correa | 10 - Ruby AY26-27
+    </footer>
+    
+    <script type="py" src="main.py"></script>
+</body>
+</html>
